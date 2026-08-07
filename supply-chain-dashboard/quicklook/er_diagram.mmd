@@ -1,0 +1,95 @@
+erDiagram
+    COUNTRIES ||--o{ REGIONS : has
+    REGIONS ||--o{ WAREHOUSES : contains
+    REGIONS ||--o{ DISTRIBUTIONCENTERS : contains
+    COUNTRIES ||--o{ SUPPLIERS : based_in
+    COUNTRIES ||--o{ CUSTOMERS : based_in
+
+    PRODUCTCATEGORIES ||--o{ PRODUCTCATEGORIES : parent_of
+    PRODUCTCATEGORIES ||--o{ PRODUCTS : classifies
+
+    WAREHOUSES ||--o{ INVENTORY : stores
+    PRODUCTS ||--o{ INVENTORY : stocked_as
+    INVENTORY ||--o{ INVENTORYTRANSACTIONS : records
+
+    SUPPLIERS ||--o{ SUPPLIERCONTACTS : has
+    SUPPLIERS ||--o{ PURCHASEORDERS : receives
+    WAREHOUSES ||--o{ PURCHASEORDERS : delivered_to
+    PURCHASEORDERS ||--o{ PURCHASEORDERDETAILS : contains
+    PRODUCTS ||--o{ PURCHASEORDERDETAILS : ordered_as
+
+    WAREHOUSES ||--o{ DISTRIBUTIONCENTERS : feeds
+    WAREHOUSES ||--o{ TRANSPORTATIONROUTES : origin
+    DISTRIBUTIONCENTERS ||--o{ TRANSPORTATIONROUTES : destination
+    CARRIERS ||--o{ TRANSPORTATIONROUTES : services
+    TRANSPORTATIONROUTES ||--o{ SHIPMENTS : used_by
+    SHIPMENTS ||--o{ SHIPMENTDETAILS : contains
+    PRODUCTS ||--o{ SHIPMENTDETAILS : shipped_as
+
+    CUSTOMERS ||--o{ CUSTOMERORDERS : places
+    DISTRIBUTIONCENTERS ||--o{ CUSTOMERORDERS : fulfills
+    CUSTOMERORDERS ||--o{ CUSTOMERORDERDETAILS : contains
+    PRODUCTS ||--o{ CUSTOMERORDERDETAILS : ordered_as
+    CUSTOMERORDERDETAILS ||--o{ RETURNS : may_generate
+
+    EMPLOYEES ||--o{ EMPLOYEES : manages
+    EMPLOYEES ||--o{ PURCHASEORDERS : creates
+    EMPLOYEES ||--o{ INVENTORYTRANSACTIONS : performs
+
+    COUNTRIES {
+        int CountryID PK
+        string CountryName
+        string CountryCode
+        string Continent
+    }
+    REGIONS {
+        int RegionID PK
+        string RegionName
+        int CountryID FK
+    }
+    SUPPLIERS {
+        int SupplierID PK
+        string SupplierName
+        int CountryID FK
+        decimal SupplierRating
+    }
+    PRODUCTS {
+        int ProductID PK
+        string ProductCode
+        string ProductName
+        int CategoryID FK
+        decimal UnitCost
+        decimal UnitPrice
+    }
+    WAREHOUSES {
+        int WarehouseID PK
+        string WarehouseCode
+        int RegionID FK
+        int CapacityUnits
+    }
+    INVENTORY {
+        int InventoryID PK
+        int ProductID FK
+        int WarehouseID FK
+        int QuantityOnHand
+    }
+    PURCHASEORDERS {
+        int PurchaseOrderID PK
+        int SupplierID FK
+        int WarehouseID FK
+        date OrderDate
+        string Status
+    }
+    CUSTOMERORDERS {
+        int CustomerOrderID PK
+        int CustomerID FK
+        int DistributionCenterID FK
+        date OrderDate
+        string Status
+    }
+    SHIPMENTS {
+        int ShipmentID PK
+        int RouteID FK
+        date ShipDate
+        string Status
+    }
